@@ -97,10 +97,9 @@ func postWebhook(url string) {
 }
 
 func displaysOff() {
-	runCommand("killall", "Hyprland")
+	killWindowSystem()
 	fmt.Println("Lights are off updating state")
 	currentModeState = modeUnknown
-	runCommand("ddcutil", "setvcp", "D6", displayOff, "--display", "2")
 	postWebhook(webhookDenLight)
 	time.Sleep(delayForHardware)
 }
@@ -161,7 +160,6 @@ func thinClient() {
 		postWebhook(webhookDenLight)
 		time.Sleep(delayForHardware)
 	}
-	runCommand("ddcutil", "setvcp", "D6", displayOn, "--display", "1")
 	postWebhook(webhookThinClient)
 	time.Sleep(delayForHardware)
 }
@@ -169,7 +167,6 @@ func thinClient() {
 func windowsBareMetal() {
 	fmt.Println("Running as Windows bare metal")
 	currentModeState = modeWindowsBareMetal
-	runCommand("ddcutil", "setvcp", "D6", displayOff, "--display", "2")
 	killWindowSystem()
 	postWebhook(webhookDenLight)
 	time.Sleep(delayForHardware)
@@ -179,7 +176,6 @@ func windowsBareMetal() {
 func workKVM() {
 	fmt.Println("Running as work KVM")
 	currentModeState = modeWorkKVM
-	runCommand("ddcutil", "setvcp", "D6", displayOff, "--display", "2")
 	killWindowSystem()
 	postWebhook(webhookDenLight)
 	time.Sleep(delayForHardware)
